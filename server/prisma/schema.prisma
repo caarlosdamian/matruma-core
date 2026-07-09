@@ -7,12 +7,98 @@ datasource db {
   provider = "postgresql"
 }
 
+// model User {
+//   id        Int      @id @default(autoincrement())
+//   createdAt DateTime @default(now())
+//   email     String   @unique
+//   name      String?
+//   // role      Role     @default(USER)
+//   // posts     Post[]
+// }
 
-model User {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now())
-  email     String   @unique
-  name      String?
-  // role      Role     @default(USER)
-  // posts     Post[]
+model Users {
+  id    Int     @id @default(autoincrement())
+  email String  @unique
+  name  String?
+  role  Role    @default(USER)
+  // posts   Post[]
+  // profile Profile?
+}
+
+model GreenBeans {
+  id            Int            @id @default(autoincrement())
+  name          String
+  origin        String
+  quantity      Int
+  altitude      Int
+  variety       String
+  batch         String
+  providers     Providers      @relation(fields: [providerId], references: [id])
+  providerId    Int
+  price         Int
+  orderWhenLess Int
+  roastedBeans  RoastedBeans[]
+  roasts        Roasts[]
+}
+
+model Roasts {
+  id              Int        @id @default(autoincrement())
+  date            DateTime
+  greenBean       GreenBeans @relation(fields: [greenBeanId], references: [id])
+  greenBeanId     Int
+  greenQuantity   Int
+  roastedQuantity Int
+}
+
+model RoastedBeans {
+  id              Int        @id @default(autoincrement())
+  name            String
+  greenBean       GreenBeans @relation(fields: [greenBeanId], references: [id])
+  greenBeanId     Int
+  greenQuantity   Int
+  roastedQuantity Int
+  price           Int
+  date            DateTime
+  sales           Sales[]
+}
+
+model Providers {
+  id         Int          @id @default(autoincrement())
+  name       String
+  region     String
+  email      String?
+  address    String?
+  phone      String?
+  greenBeans GreenBeans[]
+}
+
+model Sales {
+  id            Int          @id @default(autoincrement())
+  date          DateTime
+  roastedBean   RoastedBeans @relation(fields: [roastedBeanId], references: [id])
+  roastedBeanId Int
+  quantity      Int
+  total         Int
+}
+
+// rotas => tiene relacion 
+// model Post { 
+//   id         Int        @id @default(autoincrement()) 
+//   createdAt  DateTime   @default(now()) 
+//   updatedAt  DateTime   @updatedAt
+//   title      String
+//   published  Boolean    @default(false) 
+//   author     User       @relation(fields: [authorId], references: [id]) 
+//   authorId   Int
+//   categories Category[]
+// } 
+// model Category {
+//   id    Int    @id @default(autoincrement())
+//   name  String
+//   posts Post[]
+// }
+
+enum Role {
+  USER
+  ADMIN
 }
