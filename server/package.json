@@ -6,7 +6,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev:node": "node --import=tsx  ./src/index.ts",
+    "dev:node": "node --watch --import=tsx  ./src/index.ts",
     "dev": "ts-node ./src/index.ts",
     "db:deploy": "npx prisma migrate deploy && npx prisma generate"
   },
