@@ -1,10 +1,10 @@
-import { ProvidersCreateArgs } from '../../generated/prisma/models';
+import { ProvidersCreateArgs, ProvidersCreateInput } from '../../generated/prisma/models';
 import * as providerRepository from './providers.repositories';
 const getAll = async () => {
   return providerRepository.getAll();
 };
 
-const create = async (body: ProvidersCreateArgs) => {
+const create = async (body:ProvidersCreateInput) => {
   return providerRepository.create(body);
 };
 

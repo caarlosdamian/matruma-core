@@ -1,0 +1,9 @@
+-- AlterTable
+ALTER TABLE "GreenBeans" ALTER COLUMN "origin" DROP NOT NULL,
+ALTER COLUMN "quantity" DROP NOT NULL,
+ALTER COLUMN "altitude" DROP NOT NULL,
+ALTER COLUMN "variety" DROP NOT NULL,
+ALTER COLUMN "batch" DROP NOT NULL;
+
+-- AlterTable
+ALTER TABLE "RoastedBeans" ALTER COLUMN "price" DROP NOT NULL;

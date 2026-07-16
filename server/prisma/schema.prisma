@@ -28,11 +28,11 @@ model Users {
 model GreenBeans {
   id            Int            @id @default(autoincrement())
   name          String
-  origin        String
-  quantity      Int
-  altitude      Int
-  variety       String
-  batch         String
+  origin        String?
+  quantity      Int?
+  altitude      Int?
+  variety       String?
+  batch         String?
   providers     Providers      @relation(fields: [providerId], references: [id])
   providerId    Int
   price         Int
@@ -57,7 +57,7 @@ model RoastedBeans {
   greenBeanId     Int
   greenQuantity   Int
   roastedQuantity Int
-  price           Int
+  price           Int?
   date            DateTime
   sales           Sales[]
 }
