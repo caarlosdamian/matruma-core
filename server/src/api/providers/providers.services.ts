@@ -1,4 +1,5 @@
 import { ProvidersCreateInput } from '../../generated/prisma/models';
+import { RequestWithQuery } from '../../types';
 import * as providerRepository from './providers.repositories';
 import { updateProviderWithId } from './types';
 
@@ -6,8 +7,8 @@ const getProviderById = async (id: string) => {
   return providerRepository.getProviderById(parseInt(id));
 };
 
-const getAll = async () => {
-  return providerRepository.getAll();
+const getAll = async (query: { limit: number; offset: number }) => {
+  return providerRepository.getAll(query);
 };
 
 const create = async (body: ProvidersCreateInput) => {

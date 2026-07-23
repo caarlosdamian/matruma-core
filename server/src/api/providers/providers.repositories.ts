@@ -22,12 +22,19 @@ const deleteProviderById = async (id: number) => {
   });
 };
 
-const getAll = async () => {
-  return prisma.providers.findMany({
+const getAll = async ({ limit, offset }: { limit: number; offset: number }) => {
+  const providers = await prisma.providers.findMany({
+    skip: offset,
+    take: limit,
     include: {
       greenBeans: true,
     },
   });
+  const totalItems = await prisma.providers.count();
+  return {
+    providers,
+    totalItems,
+  };
 };
 
 const create = async (body: ProvidersCreateInput) => {
