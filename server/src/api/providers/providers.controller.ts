@@ -29,8 +29,8 @@ const getAll = async (req: RequestWithQuery, res: Response) => {
 
 const create = async (req: Request, res: Response) => {
   const { body } = req;
-  const provider = await providerService.create(body);
-  res.send({ data: provider });
+  // const provider = await providerService.create(body);
+  res.send({ data: 'Sucess' });
 };
 
 const update = async (req: Request<{ id: string }>, res: Response) => {

@@ -7,28 +7,18 @@ datasource db {
   provider = "postgresql"
 }
 
-// model User {
-//   id        Int      @id @default(autoincrement())
-//   createdAt DateTime @default(now())
-//   email     String   @unique
-//   name      String?
-//   // role      Role     @default(USER)
-//   // posts     Post[]
-// }
-
 model Users {
   id    Int     @id @default(autoincrement())
   email String  @unique
   name  String?
   role  Role    @default(USER)
-  // posts   Post[]
-  // profile Profile?
 }
 
 model GreenBeans {
   id            Int            @id @default(autoincrement())
   name          String
   origin        String?
+  process       String?
   quantity      Int?
   altitude      Int?
   variety       String?
@@ -80,23 +70,6 @@ model Sales {
   quantity      Int
   total         Int
 }
-
-// rotas => tiene relacion 
-// model Post { 
-//   id         Int        @id @default(autoincrement()) 
-//   createdAt  DateTime   @default(now()) 
-//   updatedAt  DateTime   @updatedAt
-//   title      String
-//   published  Boolean    @default(false) 
-//   author     User       @relation(fields: [authorId], references: [id]) 
-//   authorId   Int
-//   categories Category[]
-// } 
-// model Category {
-//   id    Int    @id @default(autoincrement())
-//   name  String
-//   posts Post[]
-// }
 
 enum Role {
   USER

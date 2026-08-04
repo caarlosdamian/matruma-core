@@ -15,7 +15,6 @@ router.get(
 // Revisar si existe un greenbean antes de crear
 router.post(
   '/',
-  validateWithZod(providerValidator.createProviderSchema),
   providerController.create,
 );
 // Revisar si existe un greenbean antes de crear
