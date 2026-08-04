@@ -1,5 +1,7 @@
+import { Prisma } from '../../generated/prisma/client';
 import { ProvidersCreateInput } from '../../generated/prisma/models';
 import { prisma } from '../../lib/prismaClient';
+import { PostCreateBody } from '../../types';
 import { updateProviderWithId } from './types';
 
 const getProviderById = async (id: number) => {
@@ -36,9 +38,23 @@ const getAll = async ({ limit, offset }: { limit: number; offset: number }) => {
     totalItems,
   };
 };
-
-const create = async (body: ProvidersCreateInput) => {
+const create = async (body: PostCreateBody) => {
   const { name, region, address, email, greenBeans, phone } = body;
+  // let greenBeanData;
+  // // tesing
+  // // ljfslk
+  // if (greenBeans) {
+  //   const names = (greenBeans as GreanBeans[]).map((bean) => bean.name);
+  //   const response = await prisma.greenBeans.findMany({
+  //     where: {
+  //       name: {
+  //         in: names,
+  //       }, AND 
+  //     },
+  //   });
+  //   console.log('first',response)
+  // }
+  // return Promise.resolve({message:'good'})
   return prisma.providers.create({
     data: {
       name,

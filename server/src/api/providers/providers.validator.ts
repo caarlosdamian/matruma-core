@@ -27,20 +27,25 @@ const querySchema = z.strictObject(
 export const createProviderSchema: Schema = {
   querySchema: z.looseObject({}),
   bodySchema: z.object({
-    name: z.string(),
-    region: z.string(),
-    email: z.string(),
-    address: z.string(),
-    phone: z.string(),
+    name: z.string().optional(),
+    region: z.string().optional(),
+    email: z.string().optional(),
+    address: z.string().optional(),
+    phone: z.string().optional(),
     greenBeans: z
-      .object({
-        name: z.string(),
-        origin: z.string().optional(),
-        quantity: z.string().optional(),
-        variety: z.string().optional(),
-        batch: z.string().optional(),
-        price: z.string(),
-      })
+      .array(
+        z
+          .looseObject({
+            name: z.string(),
+            origin: z.string().optional(),
+            quantity: z.string().optional(),
+            variety: z.string().optional(),
+            batch: z.string().optional(),
+            orderWhenLess: z.string().optional(),
+            price: z.string(),
+          })
+          .optional(),
+      )
       .optional(),
   }),
   paramsSchema: z.looseObject({}),
@@ -70,14 +75,19 @@ export const updateProviderSchema: Schema = {
     address: z.string().optional(),
     phone: z.string().optional(),
     greenBeans: z
-      .object({
-        name: z.string(),
-        origin: z.string().optional(),
-        quantity: z.string().optional(),
-        variety: z.string().optional(),
-        batch: z.string().optional(),
-        price: z.string(),
-      })
+      .array(
+        z
+          .looseObject({
+            name: z.string(),
+            origin: z.string().optional(),
+            quantity: z.string().optional(),
+            variety: z.string().optional(),
+            batch: z.string().optional(),
+            orderWhenLess: z.string().optional(),
+            price: z.string(),
+          })
+          .optional(),
+      )
       .optional(),
   }),
   paramsSchema: z.strictObject({
@@ -102,7 +112,6 @@ export const deleteProviderByIdSchema: Schema = {
   }),
   headerSchema: z.looseObject({}),
 };
-
 
 export const getAllProviderSchema: Schema = {
   querySchema: z.strictObject({}),
