@@ -19,3 +19,4 @@ export type GreanBeans = Prisma.Args<
   'create'
 >['data'];
 export type Roast = Prisma.Args<typeof prisma.roasts, 'create'>['data'];
+export type RoastedBean = Prisma.Args<typeof prisma.roastedBeans, 'create'>['data'];

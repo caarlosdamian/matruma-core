@@ -8,6 +8,7 @@ const getById = async (id: number) => {
     where: {
       id,
     },
+    include: { greenBean: true },
   });
 };
 

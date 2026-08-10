@@ -1,4 +1,4 @@
-import { User } from '../../types';
+import { Roast } from '../../types';
 import * as repository from './roasts.repositories';
 import { updateRecordWithId } from './types';
 
@@ -10,7 +10,7 @@ const getAll = async (query: { limit: number; offset: number }) => {
   return repository.getAll(query);
 };
 
-const create = async (body: User) => {
+const create = async (body: Roast) => {
   return repository.create(body);
 };
 const update = async (body: updateRecordWithId) => {
