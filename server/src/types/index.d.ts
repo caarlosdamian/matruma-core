@@ -10,3 +10,12 @@ export type RequestWithQuery = Request<
 >;
 
 export type User = Prisma.Args<typeof prisma.users, 'create'>['data'];
+export type PostCreateBody = Prisma.Args<
+  typeof prisma.providers,
+  'create'
+>['data'];
+export type GreanBeans = Prisma.Args<
+  typeof prisma.greenBeans,
+  'create'
+>['data'];
+export type Roast = Prisma.Args<typeof prisma.roasts, 'create'>['data'];

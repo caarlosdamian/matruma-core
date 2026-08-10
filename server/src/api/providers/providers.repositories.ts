@@ -1,4 +1,3 @@
-import { Prisma } from '../../generated/prisma/client';
 import { ProvidersCreateInput } from '../../generated/prisma/models';
 import { prisma } from '../../lib/prismaClient';
 import { PostCreateBody } from '../../types';
@@ -49,7 +48,7 @@ const create = async (body: PostCreateBody) => {
   //     where: {
   //       name: {
   //         in: names,
-  //       }, AND 
+  //       }, AND
   //     },
   //   });
   //   console.log('first',response)
